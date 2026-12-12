@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VOLTA AI Automation Kit: Content Repurposer</title>
+<meta name="claude:search" content="Kit gratis dari VOLTA berisi workflow n8n siap impor dan prompt Claude yang mengubah satu teks menjadi caption Instagram, thread X, ringkasan, dan tiga hook. Halaman panduan pemasangan dengan tombol salin. Mirip free kit atau lead magnet otomasi konten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF0FB; --panel:#FFFFFF; --ink:#0F1530; --muted:#4F5878; --line:#D5DAF2;
+  --accent:#3340F0; --on-accent:#FFFFFF; --accent2:#0891B2; --code-bg:#0B1226; --code-ink:#E4E9F5;
+  --glow:rgba(51,64,240,.22); --grid:rgba(51,64,240,.07);
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#080D1E; --panel:#111A36; --ink:#EAF0FF; --muted:#9CA8CB; --line:#27335E;
+    --accent:#8794FF; --on-accent:#0A0F20; --accent2:#4DE1FF; --code-bg:#060A18; --code-ink:#DCE3F5;
+    --glow:rgba(135,148,255,.28); --grid:rgba(135,148,255,.08);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#080D1E; --panel:#111A36; --ink:#EAF0FF; --muted:#9CA8CB; --line:#27335E;
+  --accent:#8794FF; --on-accent:#0A0F20; --accent2:#4DE1FF; --code-bg:#060A18; --code-ink:#DCE3F5;
+  --glow:rgba(135,148,255,.28); --grid:rgba(135,148,255,.08);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;
+  background:
+    radial-gradient(900px 520px at 88% -8%,var(--glow),transparent 70%),
+    radial-gradient(700px 420px at -8% 18%,color-mix(in srgb,var(--accent2) 16%,transparent),transparent 70%),
+    var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 75%)}
+main{max-width:780px;margin:0 auto;padding:56px 20px 80px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 25%,transparent)}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.04;margin:0 0 18px;letter-spacing:-.02em;
+  background:linear-gradient(120deg,var(--ink) 35%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+h2{font-family:var(--head);font-weight:600;font-size:1.6rem;line-height:1.2;margin:56px 0 14px}
+h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+p{margin:0 0 14px;max-width:64ch}
+.lead{font-size:1.15rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chips span{font-size:.88rem;font-weight:600;padding:5px 12px;border-radius:6px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:30px 0 0}
+.src{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--accent2)));color:var(--on-accent);border-radius:12px;padding:16px 20px;font-weight:700;flex:1 1 170px;display:flex;align-items:center;box-shadow:0 14px 40px -14px var(--glow)}
+.outs{flex:2 1 300px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.outs span{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px 14px;font-weight:600}
+ul{padding-left:0;margin:0 0 14px;max-width:64ch;list-style:none}
+ul li{position:relative;padding-left:26px;margin-bottom:10px}
+ul li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+ol{list-style:none;counter-reset:s;padding:0;margin:0 0 14px;max-width:64ch}
+ol li{counter-increment:s;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 62px;margin-bottom:10px}
+ol li::before{content:counter(s);position:absolute;left:16px;top:13px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-family:var(--head)}
+code{font-family:var(--mono);font-size:.88em;background:color-mix(in srgb,var(--accent) 14%,transparent);padding:2px 6px;border-radius:5px}
+.block{background:var(--code-bg);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden;box-shadow:0 18px 50px -22px var(--glow)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px;color:var(--code-ink);font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.1)}
+button{font:inherit;font-weight:600;font-size:.9rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:7px;padding:8px 14px;cursor:pointer;min-height:40px;transition:transform .15s ease}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+pre{margin:0;padding:16px;color:var(--code-ink);font-family:var(--mono);font-size:.8rem;line-height:1.55;overflow-x:auto;max-height:420px;overflow-y:auto}
+pre.wrap{white-space:pre-wrap;word-break:break-word}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tabs button{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.note{border:1px solid color-mix(in srgb,var(--accent2) 45%,var(--line));background:color-mix(in srgb,var(--accent2) 9%,var(--panel));padding:13px 16px;border-radius:10px;max-width:64ch;margin:14px 0}
+.sample{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;white-space:pre-wrap;font-size:.95rem}
+.sample b{font-family:var(--head);font-weight:600;color:var(--accent)}
+.cta{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:16px;padding:28px 24px;margin-top:56px;box-shadow:0 24px 60px -28px var(--glow)}
+.cta h2{margin-top:0}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;border-radius:8px;padding:13px 22px;margin-top:6px;box-shadow:0 10px 28px -10px var(--glow)}
+a{color:var(--accent);font-weight:600}
+footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<div class="pill"><span class="dot"></span>Kit gratis dari VOLTA</div>
+<h1>Satu tulisan jadi empat konten, otomatis.</h1>
+<p class="lead">Tempel artikel atau ide ke satu formulir. AI menyusun caption Instagram, thread X, ringkasan, dan tiga pilihan hook. Workflow n8n-nya siap impor, default-nya memakai Gemini yang punya free tier.</p>
+<div class="chips"><span>n8n</span><span>Gemini free tier</span><span>sekitar 15 menit</span></div>
+<div class="flow" aria-label="Alur: satu teks sumber menjadi empat hasil">
+  <div class="src">Teks sumber</div>
+  <div class="outs"><span>Caption Instagram</span><span>Thread X, 5 post</span><span>Ringkasan 3 kalimat</span><span>3 pilihan hook</span></div>
+</div>
+
+<h2>Yang perlu disiapkan</h2>
+<ul>
+  <li>n8n, bisa di-host sendiri atau lewat akun cloud-nya.</li>
+  <li>API key Gemini dari aistudio.google.com. Free tier tersedia untuk akun di negara yang memenuhi syarat, dan batasnya berbeda tiap model, jadi cek dulu di akunmu.</li>
+  <li>Opsional: API key Claude dari platform.claude.com. Ini prabayar dan berbayar, terpisah dari langganan Claude di aplikasi.</li>
+  <li>Sekitar 15 menit.</li>
+</ul>
+
+<h2>Pasang dalam 4 langkah</h2>
+<ol>
+  <li>Buka n8n dan buat workflow kosong.</li>
+  <li>Salin JSON di bawah, klik area kosong di canvas, lalu tempel dengan Ctrl+V. Tiga node muncul: Form Trigger, AI, dan Tampilkan Hasil.</li>
+  <li>Buka node AI, ganti <code>ISI_API_KEY_KAMU</code> dengan API key milikmu.</li>
+  <li>Klik Test workflow, isi formulirnya, dan tunggu hasilnya muncul.</li>
+</ol>
+
+<h2>Workflow n8n</h2>
+<div class="tabs" role="group" aria-label="Pilih model AI"><button type="button" id="t-gem" aria-pressed="true">Gemini (free tier)</button><button type="button" id="t-cla" aria-pressed="false">Claude (berbayar)</button></div>
+<div class="block" id="b-wf">
+  <div class="bar"><span id="fname">volta-content-repurposer-gemini.json</span><button type="button" data-copy="wf">Salin JSON</button></div>
+  <pre id="wf"></pre>
+</div>
+<div class="note">API key di workflow ini ditaruh langsung di header supaya cepat dicoba. Untuk pemakaian serius, pindahkan ke menu Credentials n8n, dan jangan bagikan workflow yang kuncinya sudah terisi.</div>
+
+<h2>Prompt-nya</h2>
+<p>Ini prompt yang dipakai di workflow. Kamu juga bisa menempelnya langsung ke Claude tanpa n8n, lalu menambahkan teks sumbermu di bawahnya.</p>
+<div class="block" id="b-pr">
+  <div class="bar"><span>prompt-content-repurposer.txt</span><button type="button" data-copy="pr">Salin prompt</button></div>
+  <pre id="pr" class="wrap"></pre>
+</div>
+
+<h2>Contoh hasil</h2>
+<p>Teks sumber yang dipakai: “Banyak UMKM kehabisan waktu bikin konten karena tiap platform butuh format berbeda. Dengan satu sumber tulisan dan otomasi, satu ide bisa dipakai di semua platform.” Gaya bahasa: santai.</p>
+<div class="sample"><b>Ringkasan</b>
+UMKM sering kewalahan bikin konten karena setiap platform punya format sendiri. Otomasi membuat satu tulisan bisa dipakai di banyak platform. Hasilnya waktu terpakai lebih sedikit.
+
+<b>Hook</b>
+1. Bikin konten tiap hari itu capek. Ada cara yang lebih pendek.
+2. Satu tulisan, empat platform. Begini caranya.
+3. Kenapa kamu nulis ulang hal yang sama berkali-kali?</div>
+<p>Hasil asli akan lebih panjang dan ikut berubah sesuai teks sumbermu.</p>
+
+<h2>Kalau macet</h2>
+<ul>
+  <li>Node AI menampilkan error 400, 401, atau 403: API key salah, belum diganti, atau ada spasi ikut tersalin.</li>
+  <li>Error 404 soal model: ganti nama model di URL (Gemini) atau di body (Claude) dengan model yang tersedia di akunmu.</li>
+  <li>Error 429: batas free tier sedang habis, tunggu sebentar lalu coba lagi.</li>
+  <li>Hasil terpotong di tengah: naikkan angka <code>maxOutputTokens</code> (Gemini) atau <code>max_tokens</code> (Claude) di node AI.</li>
+  <li>Node bertanda merah setelah impor: perbarui n8n ke versi terbaru, lalu impor ulang.</li>
+</ul>
+
+<section class="cta">
+<h2>Mau dipasangin saja?</h2>
+<p>Kalau kamu tidak mau repot memasang n8n sendiri, VOLTA bisa bantu. Kami memasang workflow ini, menyesuaikannya dengan gaya bahasa brand-mu, lalu mengujinya sampai jalan sebelum diserahkan.</p>
+<ul>
+  <li>Setup sekali jalan: pasang n8n dan workflow, lalu ajarkan cara pakainya.</li>
+  <li>Penyesuaian: gaya bahasa, platform tujuan, atau sambungan ke Google Sheets dan WhatsApp.</li>
+  <li>Dukungan bulanan: hosting dan perawatan, tanyakan ketersediaannya.</li>
+</ul>
+<p>API key tetap milikmu sendiri, jadi biaya pemakaian AI tidak lewat kami.</p>
+<a class="btn" href="https://wa.me/6283866877733?text=Halo%20VOLTA%2C%20saya%20mau%20tanya%20soal%20pemasangan%20AI%20Content%20Repurposer.">Tanya lewat WhatsApp</a>
+</section>
+
+<footer>
+<p>Kit ini dibuat oleh VOLTA Corporation. Kit berikutnya akan diumumkan di Instagram <a href="https://instagram.com/vcr_teamc">@vcr_teamc</a>.</p>
+</footer>
+</main>
+<script>
+var SYSTEM = "Kamu editor konten media sosial. Dari teks sumber yang diberikan, hasilkan empat bagian berikut.\n1) CAPTION INSTAGRAM: maksimal 150 kata, akhiri dengan ajakan bertindak.\n2) THREAD X: 5 post, tiap post maksimal 270 karakter.\n3) RINGKASAN: tepat 3 kalimat.\n4) HOOK: 3 pilihan kalimat pembuka yang berbeda gaya.\nIkuti gaya bahasa yang diminta pengguna. Jangan menambahkan fakta yang tidak ada di teks sumber. Tulis dalam bahasa Indonesia, tanpa markdown dan tanpa kalimat pembuka. Tulis judul tiap bagian di barisnya sendiri.";
+
+var USERMSG = "'Gaya bahasa: ' + $json['Gaya bahasa'] + '\\n\\nTeks sumber:\\n' + $json['Teks sumber']";
+
+var PROVIDERS = {
+  gemini: {
+    file: "volta-content-repurposer-gemini.json",
+    url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+    headers: [ { name: "x-goog-api-key", value: "ISI_API_KEY_KAMU" }, { name: "content-type", value: "application/json" } ],
+    body: "={{ JSON.stringify({ system_instruction: { parts: [{ text: " + JSON.stringify(SYSTEM) + " }] }, contents: [{ role: 'user', parts: [{ text: " + USERMSG + " }] }], generationConfig: { maxOutputTokens: 4000 } }) }}",
+    out: "={{ $json.candidates[0].content.parts.map(p => p.text).join('') }}"
+  },
+  claude: {
+    file: "volta-content-repurposer-claude.json",
+    url: "https://api.anthropic.com/v1/messages",
+    headers: [ { name: "x-api-key", value: "ISI_API_KEY_KAMU" }, { name: "anthropic-version", value: "2023-06-01" }, { name: "content-type", value: "application/json" } ],
+    body: "={{ JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 2000, system: " + JSON.stringify(SYSTEM) + ", messages: [{ role: 'user', content: " + USERMSG + " }] }) }}",
+    out: "={{ $json.content[0].text }}"
+  }
+};
+
+function buildWorkflow(key) {
+  var P = PROVIDERS[key];
+  return {
+    name: "VOLTA Content Repurposer",
+    nodes: [
+      { parameters: {
+          formTitle: "VOLTA Content Repurposer",
+          formDescription: "Tempel artikel atau ide. Kamu akan dapat caption IG, thread X, ringkasan, dan 3 hook.",
+          formFields: { values: [
+            { fieldLabel: "Teks sumber", fieldType: "textarea", requiredField: true },
+            { fieldLabel: "Gaya bahasa", fieldType: "dropdown", fieldOptions: { values: [ { option: "Santai" }, { option: "Profesional" } ] }, requiredField: true }
+          ] },
+          
+          options: {}
+        },
+        id: "volta-node-1", name: "Form Trigger", type: "n8n-nodes-base.formTrigger", typeVersion: 2.2, position: [0, 0], webhookId: "volta-content-repurposer" },
+      { parameters: {
+          method: "POST",
+          url: P.url,
+          sendHeaders: true,
+          headerParameters: { parameters: P.headers },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: P.body,
+          options: {}
+        },
+        id: "volta-node-2", name: "AI", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [260, 0] },
+      { parameters: {
+          operation: "completion",
+          completionTitle: "Hasil konten kamu",
+          completionMessage: P.out,
+          options: {}
+        },
+        id: "volta-node-3", name: "Tampilkan Hasil", type: "n8n-nodes-base.form", typeVersion: 1, position: [520, 0] }
+    ],
+    connections: {
+      "Form Trigger": { main: [ [ { node: "AI", type: "main", index: 0 } ] ] },
+      "AI": { main: [ [ { node: "Tampilkan Hasil", type: "main", index: 0 } ] ] }
+    }
+  };
+}
+
+var texts = { wf: "", pr: SYSTEM };
+function show(key) {
+  texts.wf = JSON.stringify(buildWorkflow(key), null, 2);
+  document.getElementById("wf").textContent = texts.wf;
+  document.getElementById("fname").textContent = PROVIDERS[key].file;
+  document.getElementById("t-gem").setAttribute("aria-pressed", key === "gemini");
+  document.getElementById("t-cla").setAttribute("aria-pressed", key === "claude");
+}
+document.getElementById("t-gem").addEventListener("click", function () { show("gemini"); });
+document.getElementById("t-cla").addEventListener("click", function () { show("claude"); });
+show("gemini");
+document.getElementById("pr").textContent = texts.pr;
+
+document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+  btn.addEventListener("click", async function () {
+    var old = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(texts[btn.dataset.copy]);
+      btn.textContent = "Tersalin";
+    } catch (e) {
+      var pre = document.getElementById(btn.dataset.copy);
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Tekan Ctrl+C";
+    }
+    setTimeout(function () { btn.textContent = old; }, 2200);
+  });
+});
+</script>
+</body>
+</html>
