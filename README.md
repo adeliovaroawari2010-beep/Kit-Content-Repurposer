@@ -13,7 +13,7 @@ Kit ini dibuat oleh **VOLTA Corporation**. Gratis untuk dipakai dan dipelajari.
 
 Panduan lengkap, workflow siap salin, dan prompt ada di halaman kit:
 
-**https://adeliovaroawari2010-beep.github.io/volta-kit/**
+**https://adeliovaroawari2010-beep.github.io/Kit-Content-Repurposer/**
 
 > Ganti `USERNAME` dengan username GitHub kamu setelah GitHub Pages aktif.
 
